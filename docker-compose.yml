@@ -1,0 +1,22 @@
+services:
+  builder:
+    image: node:22-alpine
+    working_dir: /app
+    volumes:
+      - .:/app # 挂载宿主机项目目录
+      - shared-dist:/app/dist # 构建产物写入共享卷
+    command: tail -f /dev/null # 保持容器常驻
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - shared-dist:/usr/share/nginx/html:ro # 只读挂载
+    depends_on:
+      - builder
+    restart: unless-stopped
+
+volumes:
+  shared-dist:
