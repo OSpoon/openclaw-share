@@ -57,9 +57,9 @@ services:
     image: node:22-alpine
     working_dir: /app
     volumes:
-      - .:/app                        # 挂载宿主机项目目录
-      - shared-dist:/app/dist         # 构建产物写入共享卷
-    command: tail -f /dev/null        # 保持容器常驻
+      - ./dist:/app/dist
+    command: >
+      sh -c "apk add --no-cache git && npm install -g pnpm && tail -f /dev/null"
     restart: unless-stopped
 
   nginx:
@@ -67,13 +67,10 @@ services:
     ports:
       - "8080:80"
     volumes:
-      - shared-dist:/usr/share/nginx/html:ro  # 只读挂载
+      - ./dist:/usr/share/nginx/html:ro
     depends_on:
       - builder
     restart: unless-stopped
-
-volumes:
-  shared-dist:
 ```
 
 </div>
@@ -85,11 +82,8 @@ volumes:
 
 ```
 ~/projects/openclaw-share/
-├── slides.md
-├── package.json
 ├── docker-compose.yml
 └── dist/          ← builder 构建产物
-                      (同步到 shared-dist 卷)
 ```
 
 **启动容器（一次性）：**
@@ -97,8 +91,6 @@ volumes:
 ```bash
 cd ~/projects/openclaw-share
 docker compose up -d
-
-docker compose ps
 ```
 
 </v-clicks>
@@ -110,7 +102,7 @@ docker compose ps
 layout: default
 ---
 
-# 编写「打工」技能
+# 编写「发布」技能
 
 ### `~/.openclaw/workspace/skills/deploy-frontend/SKILL.md`
 
@@ -147,26 +139,55 @@ layout: default
 ```markdown
 ---
 name: deploy-frontend
-description: 在 builder 容器内拉取 GitHub 最新代码并构建
-  Slidev 项目，产物通过 shared-dist 卷自动同步到 Nginx
+description: 深度容器化部署：在 builder 容器内完成 Git 拉取与 pnpm 构建，通过 Bind Mount 实现 Nginx 秒级同步。
+parameters:
+  type: object
+  properties:
+    project:
+      type: string
+      description: "项目标识符（需对应宿主机 ~/projects/ 下的目录名）"
+    repo_url:
+      type: string
+      description: "GitHub 仓库地址"
+      default: "https://github.com/OSpoon/openclaw-share"
+    branch:
+      type: string
+      description: "部署分支"
+      default: "main"
+  required:
+    - project
+requirements:
+  binaries:
+    - docker
 ---
 
-# 前端部署技能
+# 极致容器化部署 SOP (架构对齐版)
 
-当用户说「部署 <项目> 的 <分支> 分支」时触发。
-项目根目录约定在 ~/projects/<项目名>。
+你是一个自动化运维专家。请严格在容器内部执行所有操作，不经手宿主机环境。
 
-## 执行步骤
-1. 向用户确认项目名和分支（默认 main），展示部署计划
-2. 用 exec 工具在宿主机项目目录依次执行：
-   - `cd ~/projects/{project}`
-   - `docker compose exec builder git pull origin {branch}`
-   - `docker compose exec builder npm install`
-   - `docker compose exec builder npm run build`
-3. 验证部署结果：
-   - `docker compose exec nginx ls /usr/share/nginx/html`
-   - 确认 index.html 存在且时间戳已更新
-4. 输出部署摘要，访问地址 http://localhost:8080
+## 阶段一：源码初始化与获取
+1. **策略**：由于 `/app/dist` 已挂载，直接 `git clone` 会报错。必须使用 `init` 模式。
+2. **执行指令**：
+   `docker compose -f ~/projects/{{project}}/docker-compose.yml exec -T builder sh -c "git init . && git remote add origin {{repo_url}} && git fetch --depth 1 origin {{branch}} && git checkout {{branch}}"`
+
+## 阶段二：依赖安装与 pnpm 构建
+1. **执行逻辑**：在 `builder` 容器内安装依赖并编译。编译产物将自动写入宿主机的 `./dist` 目录。
+2. **执行指令**：
+   `docker compose -f ~/projects/{{project}}/docker-compose.yml exec -T builder sh -c "pnpm install && pnpm run build"`
+   *(注：如果 builder 容器提示找不到 pnpm，请先执行 npm install -g pnpm)*
+
+## 阶段三：同步验证 (Nginx 端)
+1. **执行逻辑**：穿透至 `nginx` 容器，确认静态资源是否已通过绑定挂载实时生效。
+2. **验证指令**：
+   `docker compose -f ~/projects/{{project}}/docker-compose.yml exec -T nginx ls -F /usr/share/nginx/html`
+
+## 阶段四：反馈部署报告
+反馈给开发者以下信息：
+- **项目**：{{project}} ({{branch}})
+- **模式**：Container-Only Git & Build
+- **状态**：✅ 部署成功
+- **同步验证**：assets 目录已就绪
+- **访问地址**：http://localhost:8080
 ```
 
 </div>
@@ -183,38 +204,31 @@ layout: default
 
 你只需要扮演一个发号施令的架构师 😎
 
-**用户：** 帮我部署 openclaw-share 的 main 分支
+🙋 **用户：** 使用 deploy-frontend 技能部署 openclaw-share 项目
 
-**AI（确认计划）：**
-> 📋 **部署计划**
-> - 项目：`~/projects/openclaw-share`
-> - 分支：`main`
-> - 构建：`builder` 容器内执行
-> - 产物：`shared-dist` 卷 → `nginx` 自动生效
->
-> 确认开始吗？
-
-**用户：** 确认
-
-**AI：** 正在执行部署，请稍候 ⏳
+🤖 **AI：** 部署计划
+> - 学习技能：我先查看一下技能详情，了解部署流程。
+> - 检查配置：让我检查一下项目是否存在且具备所需的配置。
+> - 确认计划：让我使用 deploy-frontend 技能来部署它。
+> - 发布验证：安装和构建已成功完成。让我验证部署情况。
 
 </div>
 <div class="w-1/2 overflow-hidden">
 
-```text
-✅ 部署成功！
+```markdown
+🎉 部署成功！
+- 项目: openclaw-share (main)
+- 模式: Container-Only Git & Build
+- 状态: ✅ 部署成功
+👌 同步验证: assets 目录已就绪
+🔗 访问地址: http://localhost:8080
 
-📦 openclaw-share · main 分支
-⏱ 总耗时：41.2 秒
+已完成的步骤：
+- 源码获取 ✅ - 成功从 GitHub - OSpoon/openclaw-share 克隆 main 分支
+- 依赖安装与构建 ✅ - pnpm install 和 pnpm run build 成功完成
+- 同步验证 ✅ - Nginx 容器中已确认静态资源同步完成
 
-执行日志：
-📥 git pull (builder)...   ✓ (1.4s)
-📦 npm install (builder).. ✓ (9.6s)
-🔨 npm run build...        ✓ (27.8s)
-🔍 验证 nginx 挂载...      ✓ index.html 已更新
-                              共 14 个文件
-
-🔗 访问地址：http://localhost:8080
+项目现在可以通过 http://localhost:8080 访问。所有静态资源都已通过 bind mount 实时同步到 Nginx 容器中
 ```
 
 </div>
