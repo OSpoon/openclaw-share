@@ -1,22 +1,17 @@
 ---
-theme: penguin
-colorSchema: 'light'
-layout: intro
+layout: cover
 title: OpenClaw 分享 — 真正能干的 AI
 info: |
   ## OpenClaw 分享
   三大章节系统介绍 OpenClaw AI Agent 框架
-drawings:
-  persist: false
 transition: slide-left
-mdc: true
-themeConfig:
-  logoHeader: './images/favicon.svg'
 ---
 
 # OpenClaw
 
 让 AI 真正深入你的业务流程
+
+<img src="/images/favicon.svg" class="w-42 h-42 abs-tr mt-25 mr-30"/>
 
 
 <div class="text-base mt-2 opacity-70">
@@ -40,7 +35,8 @@ src: ./pages/chapter3-deploy.md
 ---
 
 ---
-layout: new-section
+layout: center
+class: text-center
 ---
 
 # 总结

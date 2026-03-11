@@ -1,17 +1,15 @@
 ---
-layout: center
-class: text-center
+layout: section
 ---
 
 # 第一章
 
 ## OpenClaw 核心架构解析
 
-构建企业级自主智能体 (Autonomous Agents) 🦞
+构建企业级自主智能体
 
 ---
-layout: presenter
-presenterImage: './images/favicon.svg'
+layout: center
 ---
 
 # 什么是 OpenClaw？
@@ -29,15 +27,14 @@ OpenClaw 是一个**开源、自托管**的 AI Agent 框架，能够通过各类
 </v-clicks>
 
 ---
-layout: default
+layout: two-cols-header
 ---
 
 # 系统架构
 
-<div class="grid grid-cols-2 gap-8 mt-8">
-<div>
+::left::
 
-OpenClaw 采用**分层架构**设计，兼顾极简理念与扩展性。
+**OpenClaw 采用「分层架构」设计，兼顾极简理念与扩展性**
 
 <v-clicks>
 
@@ -52,10 +49,9 @@ OpenClaw 采用**分层架构**设计，兼顾极简理念与扩展性。
 
 </v-clicks>
 
-</div>
-<div class="flex justify-center items-center">
+::right::
 
-```mermaid {scale: 0.65}
+```mermaid {scale: 0.70}
 graph TD
   User["👤 用户"] -->|消息| Channel["💬 消息频道"]
   Channel --> Gateway["🔀 Gateway 网关"]
@@ -65,17 +61,23 @@ graph TD
   Agent --> Memory["💾 Memory 记忆"]
 ```
 
-</div>
-</div>
+<style>
+.two-cols-header {
+  column-gap: 2rem;
+}
+</style>
 
+
+---
+layout: two-cols-header
 ---
 
 # 核心模块 1 · Gateway 网关
 
-<div class="flex gap-16 mt-8">
-<div class="w-[55%]">
+::left::
 
-<div class="font-bold text-lg mb-4">核心功能</div>
+**核心功能**
+
 <v-clicks>
 
 - **🔄 协议转换**：IM 平台私有协议实时转为标准指令。
@@ -86,10 +88,7 @@ graph TD
 
 <v-click>
 
-<div class="mt-12">
-
-<div class="font-bold text-lg mb-4">全渠道生态</div>
-<div class="text-xs opacity-80 mt-2">
+**全渠道生态**
 
 | 适配渠道 | 支持平台 |
 |:---|:---|
@@ -97,32 +96,22 @@ graph TD
 | **即时通讯** | Telegram · Discord · WhatsApp · Signal · LINE |
 | **更多支持** | Matrix · Mattermost · IRC · Nostr · WebChat |
 
-</div>
-</div>
-
 </v-click>
 
-</div>
-<div class="w-[45%] flex flex-col gap-6">
+::right::
 
 <v-click>
 
-<div>
-  <div class="text-sm font-bold mb-1 opacity-50">架构价值</div>
-  <div class="text-lg font-bold leading-tight">“一次编写，多端分发”</div>
-  <div class="text-sm opacity-70 mt-2">
-  屏蔽底层协议差异，让 Agent 逻辑与通讯平台深度解耦。
-  </div>
-</div>
+**架构价值**
+
+> “一次编写，多端分发” 屏蔽底层协议差异，让 Agent 逻辑与通讯平台深度解耦。
 
 </v-click>
 
 <v-click>
-
-<div>
-  <div class="text-sm font-bold mb-2 opacity-50">配置示例 (~/.openclaw/openclaw.json)</div>
 
 ```json
+// 配置示例 (~/.openclaw/openclaw.json)
 {
   "channels": {
     "feishu": {
@@ -139,23 +128,33 @@ graph TD
   }
 }
 ```
-</div>
 
 </v-click>
 
-</div>
-</div>
+<style>
+.two-cols-header {
+  column-gap: 2rem;
+}
+.slidev-font-mono {
+  font-size: 0.85em !important;
+}
+td, th {
+  padding: 0.5rem 0.2rem !important;
+  font-size: 0.9rem;
+}
+</style>
 
+---
+layout: two-cols-header
 ---
 
 # 核心模块 2 · Agent Runtime 执行引擎
 
-<div class="text-sm mb-4 opacity-70">基于 ReAct（Reasoning + Acting）架构，驱动 AI 自主决策</div>
+基于 ReAct（Reasoning + Acting）架构，驱动 AI 自主决策
 
-<div class="flex gap-12 mt-4">
-<div class="w-[62%] flex justify-center items-center overflow-hidden">
+::left::
 
-```mermaid {scale: 0.50}
+```mermaid {scale: 0.48}
 sequenceDiagram
   participant U as 用户
   participant G as Gateway
@@ -174,54 +173,52 @@ sequenceDiagram
   G->>U: 发送消息
 ```
 
-</div>
-<div class="w-[38%] flex flex-col gap-3 justify-center">
+::right::
 
+<div class="flex flex-col gap-4 mt-8 ml-4">
 <v-clicks>
 
-<div class="bg-blue-500/15 border border-blue-500/20 rounded-xl p-3 flex items-center gap-4">
-  <div class="text-3xl">🧠</div>
-  <div>
-    <div class="font-bold text-sm">Reasoning</div>
-    <div class="text-[10px] leading-tight opacity-80 mt-1">分析用户意图，拆解执行步骤。</div>
-  </div>
-</div>
+<FeatureCard color="blue" icon="🧠" title="Reasoning">
+  分析用户意图，拆解执行步骤。
+</FeatureCard>
 
-<div class="bg-green-500/15 border border-green-500/20 rounded-xl p-3 flex items-center gap-4">
-  <div class="text-3xl">⚡</div>
-  <div>
-    <div class="font-bold text-sm">Acting</div>
-    <div class="text-[10px] leading-tight opacity-80 mt-1">根据决策，准确调用技能。</div>
-  </div>
-</div>
+<FeatureCard color="green" icon="⚡" title="Acting">
+  根据决策，准确调用技能。
+</FeatureCard>
 
-<div class="bg-orange-500/15 border border-orange-500/20 rounded-xl p-3 flex items-center gap-4">
-  <div class="text-3xl">👁</div>
-  <div>
-    <div class="font-bold text-sm">Observing</div>
-    <div class="text-[10px] leading-tight opacity-80 mt-1">分析产出结果，更新认知。</div>
-  </div>
-</div>
+<FeatureCard color="orange" icon="👁" title="Observing">
+  分析产出结果，更新认知。
+</FeatureCard>
 
 </v-clicks>
-
-<div class="mt-4 text-center text-[10px] italic opacity-30">
-  "Think before you act, and learn from what you see."
 </div>
 
-</div>
-</div>
+> *"Think before you act, and learn from what you see."*
+
+<style>
+blockquote {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-family: serif;
+  opacity: 0.4;
+  border-left: none;
+  background: transparent;
+}
+.two-cols-header {
+  column-gap: 2rem;
+}
+</style>
 
 ---
-layout: default
+layout: two-cols-header
 ---
 
 # 核心模块 3 · Skills 技能系统
 
-<div class="flex gap-16 mt-8">
-<div class="w-1/2">
-
 Skills 是 OpenClaw 能力的核心扩展点。
+
+::left::
 
 <v-clicks>
 
@@ -234,8 +231,9 @@ Skills 是 OpenClaw 能力的核心扩展点。
 
 </v-clicks>
 
-</div>
-<div class="w-1/2">
+::right::
+
+<v-click>
 
 ```markdown
 ---
@@ -251,44 +249,29 @@ When the user asks for a greeting, use the `echo` tool to say
 2. 结合 echo 工具输出欢迎语
 ```
 
-<div class="mt-4 text-[10px] opacity-40">
-  💡 OpenClaw 技能采用 <b>SKILL.md</b> 格式，<br>将 YAML 元数据与自然语言指令结合，赋予 AI 执行特定任务的能力。
-</div>
+<Callout>
+  💡 OpenClaw 技能采用 SKILL.md 格式，将 YAML 元数据与自然语言指令结合，赋予 AI 执行特定任务的能力。
+</Callout>
 
-</div>
-</div>
+</v-click>
+
+<style>
+.two-cols-header {
+  column-gap: 2rem;
+}
+</style>
 
 ---
-layout: default
+layout: two-cols-header
 ---
 
 # 核心模块 4 · Memory 持久记忆
 
-<div class="flex gap-10 mt-8 flex-row-reverse">
-<div class="w-1/2">
-
 记忆系统让 OpenClaw 真正「认识」你。
 
-**三层记忆架构：**
+::left::
 
-<v-clicks>
-
-**🗨 Session Memory** — 对话上下文 + 长期偏好
-
-**📚 Knowledge Base** — 向量搜索，支持导入文档/笔记
-
-**📝 File Memory** — 结构化持久化，每日日记与待办
-
-</v-clicks>
-
-<v-click>
-
-> 💡 只需说「按之前的风格写」，OpenClaw 会自动调取你的偏好，无需重复说明。
-
-</v-click>
-
-</div>
-<div class="w-1/2">
+<div class="w-full max-w-[420px] overflow-hidden">
 
 ```json
 // 自动化记忆沉淀配置
@@ -310,9 +293,46 @@ layout: default
 }
 ```
 
-<div class="mt-4 text-[10px] opacity-40">
-  💡 OpenClaw 会自动将对话精华沉淀为 Markdown 文件，<br>并通过向量搜索实现长期记忆。
 </div>
 
-</div>
-</div>
+<Callout>
+  💡 OpenClaw 会自动将对话精华沉淀为 Markdown 文件，并通过向量搜索实现长期记忆。
+</Callout>
+
+::right::
+
+**三层记忆架构：**
+
+<v-clicks>
+
+**🗨 Session Memory** — 对话上下文 + 长期偏好
+
+**📚 Knowledge Base** — 向量搜索，支持导入文档/笔记
+
+**📝 File Memory** — 结构化持久化，每日日记与待办
+
+</v-clicks>
+
+<v-click>
+
+<Callout type="success" mt="8">
+💡 只需说「按之前的风格写」，OpenClaw 会自动调取你的偏好，无需重复说明。
+</Callout>
+
+</v-click>
+
+<style>
+.two-cols-header {
+  column-gap: 2rem;
+}
+.col-right {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+.col-right pre {
+  overflow-x: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+</style>

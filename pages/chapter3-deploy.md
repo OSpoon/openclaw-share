@@ -1,6 +1,5 @@
 ---
-layout: center
-class: text-center
+layout: section
 ---
 
 # 第三章
@@ -10,13 +9,10 @@ class: text-center
 通过飞书对话，让 AI 一键部署 Slidev PPT 到本地容器 🚀
 
 ---
-layout: default
+layout: center
 ---
 
 # 架构设计
-
-
-<div class="flex justify-center items-center">
 
 ```mermaid {scale: 0.6}
 sequenceDiagram
@@ -37,18 +33,17 @@ sequenceDiagram
   OC->>Dev: ✅ 飞书报告
 ```
 
-</div>
-
 ---
-layout: default
+layout: two-cols-header
 ---
 
 # 环境准备：Docker Compose 配置
 
 在项目根目录创建以下文件：
 
-<div class="flex gap-8 mt-4">
-<div class="w-1/2 h-[50vh] overflow-auto">
+::left::
+
+<div class="w-[45vw] h-[60vh] overflow-auto">
 
 ```yaml
 # docker-compose.yml
@@ -74,7 +69,8 @@ services:
 ```
 
 </div>
-<div class="w-1/2">
+
+::right::
 
 <v-clicks>
 
@@ -95,46 +91,23 @@ docker compose up -d
 
 </v-clicks>
 
-</div>
-</div>
+<style>
+.two-cols-header {
+  column-gap: 2rem;
+}
+</style>
 
 ---
-layout: default
+layout: two-cols-header
 ---
 
 # 编写「发布」技能
 
-### `~/.openclaw/workspace/skills/deploy-frontend/SKILL.md`
+`~/.openclaw/workspace/skills/deploy-frontend/SKILL.md`
 
-<div class="flex gap-12 mt-4">
-<div class="w-[38%]">
+::left::
 
-<v-clicks>
-
-- **Skill 目录**放入 `SKILL.md`，自动发现，无需注册
-- **启用 `exec` 工具**，赋予 `docker compose exec` 执行能力
-- **全程在容器内**完成拉取与构建，宿主机环境零污染
-
-</v-clicks>
-
-<v-click>
-
-```json
-// ~/.openclaw/openclaw.json
-{
-  "tools": {
-    "exec": {
-      "security": "allowlist",
-      "ask": "on-miss"
-    }
-  }
-}
-```
-
-</v-click>
-
-</div>
-<div class="w-[62%] h-[48vh] overflow-auto">
+<div class="w-[45vw] h-[50vh] overflow-auto">
 
 ```markdown
 ---
@@ -191,29 +164,74 @@ requirements:
 ```
 
 </div>
-</div>
+
+::right::
+
+<v-clicks>
+
+- **Skill 目录**放入 `SKILL.md`，自动发现，无需注册
+- **启用 `exec` 工具**，赋予 `docker compose exec` 执行能力
+- **全程在容器内**完成拉取与构建，宿主机环境零污染
+
+</v-clicks>
+
+<v-click>
+
+```json
+// ~/.openclaw/openclaw.json
+{
+  "tools": {
+    "exec": {
+      "security": "allowlist",
+      "ask": "on-miss"
+    }
+  }
+}
+```
+
+</v-click>
+
+<style>
+.two-cols-header {
+  column-gap: 2rem;
+}
+</style>
 
 ---
-layout: default
+layout: two-cols-header
 ---
 
 # 实际对话演示
 
-<div class="flex gap-12 mt-8 flex-row-reverse">
-<div class="w-1/2">
+::left::
 
 你只需要扮演一个发号施令的架构师 😎
+
+<v-clicks>
 
 🙋 **用户：** 使用 deploy-frontend 技能部署 openclaw-share 项目
 
 🤖 **AI：** 部署计划
-> - 学习技能：我先查看一下技能详情，了解部署流程。
-> - 检查配置：让我检查一下项目是否存在且具备所需的配置。
-> - 确认计划：让我使用 deploy-frontend 技能来部署它。
-> - 发布验证：安装和构建已成功完成。让我验证部署情况。
 
-</div>
-<div class="w-1/2 overflow-hidden">
+</v-clicks>
+
+<v-clicks>
+
+> 1️⃣ **学习技能**：我先查看一下技能详情，了解部署流程。
+
+> 2️⃣ **检查配置**：让我检查一下项目是否存在且具备所需的配置。
+
+> 3️⃣ **确认计划**：让我使用 deploy-frontend 技能来部署它。
+
+> 4️⃣ **发布验证**：安装和构建已成功完成。让我验证部署情况。
+
+</v-clicks>
+
+::right::
+
+<v-click>
+
+<div class="w-[40vw] h-[50vh] overflow-auto">
 
 ```markdown
 🎉 部署成功！
@@ -232,10 +250,18 @@ layout: default
 ```
 
 </div>
-</div>
 
----
-layout: default
+</v-click>
+
+<style>
+blockquote {
+  margin-top: 0.5rem;
+}
+.two-cols-header {
+  column-gap: 2rem;
+}
+</style>
+
 ---
 
 # 进阶：CI/CD 深度集成
@@ -245,36 +271,24 @@ layout: default
 <div class="grid grid-cols-3 gap-6 mt-10">
 
 <v-click>
-<div class="bg-gradient-to-br from-blue-500/20 to-blue-700/10 rounded-xl p-5 border border-blue-500/30">
-<div class="text-3xl mb-3">🔀</div>
-<div class="text-lg font-title font-bold mb-2">GitHub Webhook</div>
-
-Push 代码后通过 GitHub Actions 自动调用 OpenClaw API，免去手动飞书消息。
-**触发器：推送代码立即响应。**
-
-</div>
+<FeatureCard layout="col" color="blue" icon="🔀" title="GitHub Webhook">
+  Push 代码后通过 GitHub Actions 自动调用 OpenClaw API，免去手动飞书消息。
+  **触发器：推送代码立即响应。**
+</FeatureCard>
 </v-click>
 
 <v-click>
-<div class="bg-gradient-to-br from-green-500/20 to-green-700/10 rounded-xl p-5 border border-green-500/30">
-<div class="text-3xl mb-3">🧪</div>
-<div class="text-lg font-title font-bold mb-2">构建防线</div>
-
-在 Skill 步骤中加入 `npm run lint`。
-**质量门禁：构建失败立刻飞书报错，nginx 保持上次成功版本不变。**
-
-</div>
+<FeatureCard layout="col" color="green" icon="🧪" title="构建防线">
+  在 Skill 步骤中加入 `npm run lint`。
+  **质量门禁：构建失败立刻飞书报错，nginx 保持上次成功版本不变。**
+</FeatureCard>
 </v-click>
 
 <v-click>
-<div class="bg-gradient-to-br from-purple-500/20 to-purple-700/10 rounded-xl p-5 border border-purple-500/30">
-<div class="text-3xl mb-3">🔄</div>
-<div class="text-lg font-title font-bold mb-2">自然语言回滚</div>
-
-「刚部署的版本有问题，帮我回滚！」
-**灾难恢复：exec builder git checkout 上一个 tag，重新 build。**
-
-</div>
+<FeatureCard layout="col" color="purple" icon="🔄" title="自然语言回滚">
+  「刚部署的版本有问题，帮我回滚！」
+  **灾难恢复：exec builder git checkout 上一个 tag，重新 build。**
+</FeatureCard>
 </v-click>
 
 </div>

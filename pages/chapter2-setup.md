@@ -1,6 +1,5 @@
 ---
-layout: center
-class: text-center
+layout: section
 ---
 
 # 第二章
@@ -10,13 +9,12 @@ class: text-center
 建立本地运行环境与飞书通道接入 🍎
 
 ---
-layout: default
+layout: two-cols-header
 ---
 
 # 环境准备
 
-<div class="flex gap-12 mt-8">
-<div class="w-1/2">
+::left::
 
 在 macOS 上快速部署 OpenClaw 的首选方式是官方一键脚本。
 
@@ -35,8 +33,9 @@ layout: default
 
 </v-click>
 
-</div>
-<div class="w-1/2">
+::right::
+
+<v-click>
 
 ```bash
 # 1. 一键安装 OpenClaw
@@ -52,34 +51,23 @@ openclaw gateway status
 openclaw dashboard
 ```
 
-</div>
-</div>
+</v-click>
+
+<style>
+.two-cols-header {
+  column-gap: 2rem;
+}
+</style>
 
 ---
-layout: default
+layout: two-cols-header
 ---
 
 # 配置 1：接入大语言模型 (LLM)
 
-<div class="flex gap-12 mt-8 flex-row-reverse">
-<div class="w-1/2">
-
-为什么选择智谱 GLM-4.7-Flash？
+::left::
 
 <v-clicks>
-
-- 🇨🇳 国内直连，无需代理
-- 💰 按量计费，个人使用成本极低
-- ⚡ 部署流程指令明确，无需复杂推理，Flash 速度更快、更够用
-
-</v-clicks>
-
-**获取 API Key：**
-1. 访问 [z.ai](https://z.ai/manage-apikey/apikey-list) 控制台
-2. 注册 → 创建 API Key → 记录为 `ZAI_API_KEY`
-
-</div>
-<div class="w-1/2">
 
 ```bash
 # CLI 配置
@@ -102,21 +90,46 @@ openclaw onboard --auth-choice zai-api-key
 }
 ```
 
-</div>
-</div>
+</v-clicks>
+
+::right::
+
+<v-click>
+
+为什么选择智谱 GLM-4.7-Flash？
+
+- 🇨🇳 国内直连，无需代理
+- 💰 按量计费，个人使用成本极低
+- ⚡ 部署流程指令明确，无需复杂推理，Flash 速度更快、更够用
+
+</v-click>
+
+<v-click>
+
+**获取 API Key：**
+1. 访问 [z.ai](https://z.ai/manage-apikey/apikey-list) 控制台
+2. 注册 → 创建 API Key → 记录为 `ZAI_API_KEY`
+
+</v-click>
+
+
+<style>
+.two-cols-header {
+  column-gap: 2rem;
+}
+</style>
 
 ---
-layout: default
+layout: two-cols-header
 ---
 
 # 配置 2：接入飞书频道 · 概览
 
-<div class="flex gap-12 mt-6">
-<div class="w-1/2">
-
 飞书（大陆版）通过 **WebSocket 长连接**接收消息，无需公网地址。
 
-接入分为四个阶段：
+::left::
+
+**接入分为四个阶段：**
 
 <v-clicks>
 
@@ -127,8 +140,7 @@ layout: default
 
 </v-clicks>
 
-</div>
-<div class="w-1/2">
+::right::
 
 <v-click>
 
@@ -148,22 +160,26 @@ openclaw gateway status
 
 <v-click>
 
-> 💡 运行 `openclaw channels add` 时选择 **Feishu**，
-> 按提示粘贴 App ID 和 App Secret 即可完成注册。
+<Callout type="warning">
+💡 运行 <code>openclaw channels add</code> 时选择 <b>Feishu</b>，按提示粘贴 App ID 和 App Secret 即可完成注册。
+</Callout>
 
 </v-click>
 
-</div>
-</div>
+<style>
+.two-cols-header {
+  column-gap: 2rem;
+}
+</style>
 
 ---
-layout: default
+layout: two-cols-header
+class: grid-cols-[45fr_55fr]
 ---
 
 # 配置 2-①：创建飞书应用 · 凭证与权限
 
-<div class="flex gap-12 mt-6">
-<div class="w-[45%]">
+::left::
 
 在 [open.feishu.cn/app](https://open.feishu.cn/app) 完成以下操作：
 
@@ -185,10 +201,11 @@ layout: default
 
 </v-clicks>
 
-</div>
-<div class="w-[55%] h-[50vh] overflow-auto">
+::right::
 
 <v-click>
+
+<div class="h-[50vh] overflow-y-auto">
 
 ```json
 // 批量导入权限 JSON（官方完整列表）
@@ -223,19 +240,27 @@ layout: default
 }
 ```
 
+</div>
+
 </v-click>
 
-</div>
-</div>
+<style>
+.two-cols-header {
+  column-gap: 2rem;
+}
+.col-right {
+  height: 60vh;
+  overflow-y: auto;
+}
+</style>
 
 ---
-layout: default
+layout: two-cols-header
 ---
 
 # 配置 2-②：配置事件订阅
 
-<div class="flex gap-12 mt-8">
-<div class="w-1/2">
+::left::
 
 **5. 配置事件订阅**
 
@@ -259,8 +284,7 @@ openclaw gateway status # 确认网关在线
 
 </v-clicks>
 
-</div>
-<div class="w-1/2">
+::right::
 
 <v-click>
 
@@ -281,17 +305,19 @@ openclaw gateway status # 确认网关在线
 
 </v-click>
 
-</div>
-</div>
+<style>
+.two-cols-header {
+  column-gap: 2rem;
+}
+</style>
 
 ---
-layout: default
+layout: two-cols-header
 ---
 
 # 配置 2-③：写入配置与发布应用
 
-<div class="flex gap-12 mt-8">
-<div class="w-1/2">
+::left::
 
 **6. 写入 OpenClaw 配置**
 
@@ -320,8 +346,7 @@ layout: default
 
 </v-click>
 
-</div>
-<div class="w-1/2">
+::right::
 
 <v-click>
 
@@ -346,17 +371,19 @@ layout: default
 
 </v-click>
 
-</div>
-</div>
+<style>
+.two-cols-header {
+  column-gap: 2rem;
+}
+</style>
 
 ---
-layout: default
+layout: two-cols-header
 ---
 
 # 配置 2-④：启动网关与配对审批
 
-<div class="flex gap-12 mt-8">
-<div class="w-1/2">
+::left::
 
 <v-clicks>
 
@@ -370,7 +397,7 @@ openclaw logs --follow
 **首次对话触发配对**
 
 在飞书中向机器人发送任意消息，
-机器人会回复一个**配对码**。
+机器人会回复一个**配稳码**。
 
 在终端审批：
 
@@ -382,12 +409,9 @@ openclaw pairing list feishu
 openclaw pairing approve feishu <CODE>
 ```
 
-
-
 </v-clicks>
 
-</div>
-<div class="w-1/2">
+::right::
 
 <v-click>
 
@@ -415,5 +439,8 @@ $ openclaw channels status
 
 </v-click>
 
-</div>
-</div>
+<style>
+.two-cols-header {
+  column-gap: 2rem;
+}
+</style>
