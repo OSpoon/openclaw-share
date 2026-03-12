@@ -5,6 +5,7 @@ info: |
   ## OpenClaw 分享
   三大章节系统介绍 OpenClaw AI Agent 框架
 transition: slide-left
+mdc: true
 ---
 
 # OpenClaw

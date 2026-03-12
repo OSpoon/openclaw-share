@@ -106,10 +106,6 @@ layout: two-cols-header
 
 > “一次编写，多端分发” 屏蔽底层协议差异，让 Agent 逻辑与通讯平台深度解耦。
 
-</v-click>
-
-<v-click>
-
 ```json
 // 配置示例 (~/.openclaw/openclaw.json)
 {

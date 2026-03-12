@@ -205,9 +205,7 @@ class: grid-cols-[45fr_55fr]
 
 <v-click>
 
-<div class="h-[50vh] overflow-y-auto">
-
-```json
+```json {*}{maxHeight:'50vh'}
 // 批量导入权限 JSON（官方完整列表）
 {
   "scopes": {
@@ -239,8 +237,6 @@ class: grid-cols-[45fr_55fr]
   }
 }
 ```
-
-</div>
 
 </v-click>
 
